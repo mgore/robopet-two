@@ -42,7 +42,8 @@ def mode(th):
     return d
 
 for th in themes:
-    json.dump(mode(th), open(output_path(f"{th}.dtcg.json"), "w"), indent=2)
+    path = output_path(f"{th}.dtcg.json")
+    json.dump(mode(th), open(path, "w"), indent=2)
 
 # Tokens Studio: Tokens Studio uses type/value/description keys
 def ts(d):
