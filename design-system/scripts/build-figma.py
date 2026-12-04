@@ -12,6 +12,13 @@ t = json.load(open(os.path.join(root, "tokens.json")))
 out = os.path.join(root, "figma"); os.makedirs(out, exist_ok=True)
 themes = [x["id"] for x in t["color"]["themes"]]
 
+def output_path(filename):
+    base = os.path.realpath(out)
+    path = os.path.realpath(os.path.join(base, filename))
+    if os.path.commonpath((base, path)) != base:
+        raise ValueError(f"Output path escapes Figma directory: {filename}")
+    return path
+
 def px(v): return v if isinstance(v, str) else f"{v}px"
 def theme_val(tok, th): return tok["value"][th] if isinstance(tok["value"], dict) else tok["value"]
 
@@ -35,7 +42,7 @@ def mode(th):
     return d
 
 for th in themes:
-    json.dump(mode(th), open(os.path.join(out, f"{th}.dtcg.json"), "w"), indent=2)
+    json.dump(mode(th), open(output_path(f"{th}.dtcg.json"), "w"), indent=2)
 
 # Tokens Studio: Tokens Studio uses type/value/description keys
 def ts(d):
@@ -56,5 +63,5 @@ studio["$themes"] = [
     for th, n in zip(themes, t["color"]["themes"])
 ]
 studio["$metadata"] = {"tokenSetOrder": ["global"] + themes}
-json.dump(studio, open(os.path.join(out, "tokens-studio.json"), "w"), indent=2)
+json.dump(studio, open(output_path("tokens-studio.json"), "w"), indent=2)
 print("wrote", os.listdir(out))
