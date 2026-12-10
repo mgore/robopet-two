@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
  *
  * Beats: abyss -> cat at the pool -> not-recognition (tilt, late reflection, ripple)
  * -> recognition (reflection's eyes glow first, then the cat's) -> it looks up
- * -> "TAP TO WAKE". Nothing plays before the tap; the tap starts purr then meow
+ * -> "TAP TO WAKE". Nothing plays before the tap; the tap starts purr then a soft meow
  * and the scene dissolves into the app.
  *
  * Audio lives in public/audio/{purr,meow}.mp3 so recordings can be swapped in
@@ -178,7 +178,8 @@ export function IntroWake({ onDone }: IntroWakeProps) {
     if (purr) audio.current.push(purr);
     timers.current.push(
       window.setTimeout(() => {
-        const meow = play("/audio/meow.mp3", 0.8);
+        // Kept soft and below the purr so it reads as a quiet hello, not a call.
+        const meow = play("/audio/meow.mp3", 0.4);
         if (meow) audio.current.push(meow);
       }, 2000),
       window.setTimeout(finish, 3300),
